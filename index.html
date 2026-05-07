@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Filter Studio | Starbucks Design</title>
+  <meta name="description" content="Canvasを使った高品質な画像フィルタツール。グレースケール・セピア・反転など多彩なフィルタをリアルタイムプレビューで適用できます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- ヘッダー -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="header-logo" id="logo-link" aria-label="Image Filter Studio ホームへ戻る">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#006241"/>
+          <path d="M20 8C13.37 8 8 13.37 8 20s5.37 12 12 12 12-5.37 12-12S26.63 8 20 8zm0 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S10 25.52 10 20 14.48 10 20 10z" fill="#ffffff" opacity="0.5"/>
+          <path d="M20 13a7 7 0 1 0 0 14A7 7 0 0 0 20 13zm0 2a5 5 0 1 1 0 10A5 5 0 0 1 20 15z" fill="#ffffff"/>
+          <circle cx="20" cy="20" r="2" fill="#ffffff"/>
+        </svg>
+        <span class="logo-text">Image Filter Studio</span>
+      </a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="#upload-section" class="nav-link" id="nav-upload">アップロード</a>
+        <a href="#filter-showcase" class="nav-link" id="nav-filter">フィルター</a>
+        <a href="#adjust-section" class="nav-link" id="nav-adjust">調整</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ヒーローバナー -->
+  <section class="hero-band" aria-label="ヒーローセクション">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1 class="hero-title">画像フィルター<br />スタジオ</h1>
+        <p class="hero-subtitle">Canvas APIを活用したリアルタイム画像処理。グレースケール・セピア・反転など多彩なフィルタを瞬時に適用し、美しい仕上がりを実現します。</p>
+        <div class="hero-cta-row">
+          <a href="#upload-section" class="btn btn-primary" id="hero-start-btn">今すぐ試す</a>
+          <a href="#filter-showcase" class="btn btn-outlined-dark" id="hero-filter-btn">フィルターを見る</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-canvas-demo">
+          <div class="demo-strip demo-original"></div>
+          <div class="demo-strip demo-filtered"></div>
+        </div>
+        <div class="hero-badge">8種類のフィルター</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+
+    <!-- フィルター紹介セクション -->
+    <section class="section showcase-section" id="filter-showcase" aria-labelledby="showcase-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="showcase-heading">8種類のフィルター</h2>
+        <p class="section-sub">あなたの写真に合ったフィルターを選んでください。画像をアップロードすればリアルタイムで適用できます。</p>
+        <div class="showcase-grid">
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-none" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">オリジナル</span>
+              <span class="showcase-desc">加工なし・元の色調そのまま</span>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-grayscale" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">グレースケール</span>
+              <span class="showcase-desc">モノクロの落ち着いた表現</span>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-sepia" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">セピア</span>
+              <span class="showcase-desc">ノスタルジックなブラウン調</span>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-invert" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">反転</span>
+              <span class="showcase-desc">色を反転させたアート的な効果</span>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-warm" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">ウォーム</span>
+              <span class="showcase-desc">暖かみのある温かい色調</span>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-cool" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">クール</span>
+              <span class="showcase-desc">清涼感ある青みがかった色調</span>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-vintage" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">ヴィンテージ</span>
+              <span class="showcase-desc">レトロなフィルム調の雰囲気</span>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-preview sc-fade" aria-hidden="true"></div>
+            <div class="showcase-info">
+              <span class="showcase-name">フェード</span>
+              <span class="showcase-desc">淡くソフトな印象に</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="showcase-cta">
+          <a href="#upload-section" class="btn btn-primary" id="showcase-try-btn">画像をアップロードして試す</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- アップロードセクション -->
+    <section class="section upload-section" id="upload-section" aria-labelledby="upload-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="upload-heading">画像をアップロード</h2>
+        <p class="section-sub">JPG・PNG・WebPに対応。ドラッグ＆ドロップまたはファイル選択で読み込めます。</p>
+
+        <div class="upload-card" id="drop-zone" role="region" aria-label="ドロップゾーン">
+          <div class="upload-icon-wrap" aria-hidden="true">
+            <svg class="upload-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="16" width="48" height="36" rx="4" stroke="#00754A" stroke-width="2.5" fill="none"/>
+              <circle cx="22" cy="29" r="5" stroke="#00754A" stroke-width="2" fill="none"/>
+              <path d="M8 44 L22 32 L32 40 L42 30 L56 44" stroke="#00754A" stroke-width="2" fill="none" stroke-linejoin="round"/>
+              <path d="M32 8 L32 20 M28 12 L32 8 L36 12" stroke="#006241" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="upload-main-text">画像をここにドロップ</p>
+          <p class="upload-sub-text">または</p>
+          <label for="file-input" class="btn btn-primary upload-btn" id="upload-label-btn">ファイルを選択</label>
+          <input type="file" id="file-input" accept="image/*" class="visually-hidden" aria-label="画像ファイルを選択" />
+          <p class="upload-hint">JPG · PNG · WebP · 最大 20MB</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- エディタセクション（画像読込後に表示） -->
+    <section class="section editor-section hidden" id="editor-section" aria-label="画像エディタ">
+      <div class="section-inner editor-inner">
+
+        <!-- プレビューパネル -->
+        <div class="preview-panel" id="preview-panel">
+          <div class="preview-header">
+            <h2 class="preview-title" id="filter-section">プレビュー</h2>
+            <div class="preview-controls">
+              <button class="btn btn-sm btn-outlined-green" id="reset-btn" aria-label="フィルターをリセット">リセット</button>
+              <button class="btn btn-sm btn-primary" id="download-btn" aria-label="画像をダウンロード">ダウンロード</button>
+            </div>
+          </div>
+
+          <!-- Canvas比較ビュー -->
+          <div class="canvas-compare-wrap">
+            <div class="canvas-label-row">
+              <span class="canvas-label">オリジナル</span>
+              <span class="canvas-label">フィルター適用後</span>
+            </div>
+            <div class="canvas-row">
+              <div class="canvas-box">
+                <canvas id="original-canvas" aria-label="オリジナル画像"></canvas>
+              </div>
+              <div class="canvas-divider" aria-hidden="true">
+                <span class="divider-icon">→</span>
+              </div>
+              <div class="canvas-box">
+                <canvas id="filtered-canvas" aria-label="フィルター適用後の画像"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 画像情報 -->
+          <div class="image-info" id="image-info" aria-live="polite">
+            <span class="info-chip" id="info-size">−</span>
+            <span class="info-chip" id="info-dimensions">−</span>
+            <span class="info-chip active-filter-chip" id="info-filter">フィルター: なし</span>
+          </div>
+        </div>
+
+        <!-- フィルター＆調整パネル -->
+        <div class="control-panel" id="control-panel">
+
+          <!-- フィルタータブ -->
+          <div class="panel-section" id="filter-section-panel" aria-labelledby="filter-panel-heading">
+            <h3 class="panel-heading" id="filter-panel-heading">フィルター</h3>
+            <div class="filter-grid" role="group" aria-label="フィルター選択">
+              <button class="filter-btn active" id="filter-none" data-filter="none" aria-pressed="true">
+                <span class="filter-preview fp-none" aria-hidden="true"></span>
+                <span class="filter-name">なし</span>
+              </button>
+              <button class="filter-btn" id="filter-grayscale" data-filter="grayscale" aria-pressed="false">
+                <span class="filter-preview fp-grayscale" aria-hidden="true"></span>
+                <span class="filter-name">グレースケール</span>
+              </button>
+              <button class="filter-btn" id="filter-sepia" data-filter="sepia" aria-pressed="false">
+                <span class="filter-preview fp-sepia" aria-hidden="true"></span>
+                <span class="filter-name">セピア</span>
+              </button>
+              <button class="filter-btn" id="filter-invert" data-filter="invert" aria-pressed="false">
+                <span class="filter-preview fp-invert" aria-hidden="true"></span>
+                <span class="filter-name">反転</span>
+              </button>
+              <button class="filter-btn" id="filter-warm" data-filter="warm" aria-pressed="false">
+                <span class="filter-preview fp-warm" aria-hidden="true"></span>
+                <span class="filter-name">ウォーム</span>
+              </button>
+              <button class="filter-btn" id="filter-cool" data-filter="cool" aria-pressed="false">
+                <span class="filter-preview fp-cool" aria-hidden="true"></span>
+                <span class="filter-name">クール</span>
+              </button>
+              <button class="filter-btn" id="filter-vintage" data-filter="vintage" aria-pressed="false">
+                <span class="filter-preview fp-vintage" aria-hidden="true"></span>
+                <span class="filter-name">ヴィンテージ</span>
+              </button>
+              <button class="filter-btn" id="filter-fade" data-filter="fade" aria-pressed="false">
+                <span class="filter-preview fp-fade" aria-hidden="true"></span>
+                <span class="filter-name">フェード</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 調整スライダー -->
+          <div class="panel-section" id="adjust-section" aria-labelledby="adjust-panel-heading">
+            <h3 class="panel-heading" id="adjust-panel-heading">調整</h3>
+            <div class="sliders-list">
+
+              <div class="slider-row">
+                <label class="slider-label" for="brightness-slider">
+                  <svg class="slider-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  明るさ
+                  <span class="slider-value" id="brightness-value">0</span>
+                </label>
+                <input type="range" id="brightness-slider" class="slider" min="-100" max="100" value="0" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-label="明るさ調整" />
+              </div>
+
+              <div class="slider-row">
+                <label class="slider-label" for="contrast-slider">
+                  <svg class="slider-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 2a8 8 0 0 1 0 16V2z" fill="currentColor"/>
+                  </svg>
+                  コントラスト
+                  <span class="slider-value" id="contrast-value">0</span>
+                </label>
+                <input type="range" id="contrast-slider" class="slider" min="-100" max="100" value="0" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-label="コントラスト調整" />
+              </div>
+
+              <div class="slider-row">
+                <label class="slider-label" for="saturation-slider">
+                  <svg class="slider-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M6 10 Q10 4 14 10 Q10 16 6 10z" fill="currentColor" opacity="0.6"/>
+                  </svg>
+                  彩度
+                  <span class="slider-value" id="saturation-value">0</span>
+                </label>
+                <input type="range" id="saturation-slider" class="slider" min="-100" max="100" value="0" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-label="彩度調整" />
+              </div>
+
+              <div class="slider-row">
+                <label class="slider-label" for="blur-slider">
+                  <svg class="slider-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  </svg>
+                  ぼかし
+                  <span class="slider-value" id="blur-value">0</span>
+                </label>
+                <input type="range" id="blur-slider" class="slider" min="0" max="20" value="0" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="ぼかし調整" />
+              </div>
+
+            </div>
+
+            <button class="btn btn-sm btn-outlined-green reset-adjust-btn" id="reset-adjustments-btn" aria-label="調整値をリセット">調整をリセット</button>
+          </div>
+
+          <!-- 別の画像を読み込む -->
+          <div class="panel-section panel-section-last">
+            <label for="file-input-2" class="btn btn-outlined-dark full-width-btn" id="change-image-btn">別の画像を読み込む</label>
+            <input type="file" id="file-input-2" accept="image/*" class="visually-hidden" aria-label="別の画像ファイルを選択" />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- フィーチャーバンド（説明） -->
+    <section class="feature-band" aria-labelledby="feature-heading">
+      <div class="feature-inner">
+        <div class="feature-text">
+          <h2 class="feature-title" id="feature-heading">Canvas APIで実現する<br />リアルタイム画像処理</h2>
+          <p class="feature-body">ブラウザ標準のCanvas APIを活用し、ピクセルレベルで画像を操作します。サーバー送信なし・完全ローカル処理で、プライバシーも安心です。</p>
+          <ul class="feature-list">
+            <li>ピクセル操作による高精度フィルタ</li>
+            <li>明るさ・コントラスト・彩度のリアルタイム調整</li>
+            <li>加工後の画像をPNGでダウンロード</li>
+            <li>完全クライアントサイド処理（データ送信なし）</li>
+          </ul>
+        </div>
+        <div class="feature-visual" aria-hidden="true">
+          <div class="code-block">
+            <div class="code-dot red"></div>
+            <div class="code-dot yellow"></div>
+            <div class="code-dot green"></div>
+            <pre class="code-content"><code><span class="code-comment">// グレースケール変換</span>
+<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = 0; i &lt; data.length; i += 4) {
+  <span class="code-keyword">const</span> gray = 
+    data[i]   * <span class="code-num">0.299</span> +
+    data[i+1] * <span class="code-num">0.587</span> +
+    data[i+2] * <span class="code-num">0.114</span>;
+  data[i] = data[i+1] = 
+  data[i+2] = gray;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer" aria-label="フッター">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 Image Filter Studio · Starbucks Design System</p>
+      <p class="footer-note">Canvas API · 完全クライアントサイド処理</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
